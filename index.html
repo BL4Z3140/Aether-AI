@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aether AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Aether AI</h1>
+    <button id="orb" aria-label="Tap to speak"></button>
+    <p id="status" aria-live="polite">Tap the orb and speak</p>
+    <div id="log" aria-live="polite"></div>
+    <div class="row">
+      <input id="text" placeholder="Type a message" autocomplete="off">
+      <button id="send">Send</button>
+    </div>
+    <details id="settings">
+      <summary>Settings and contacts</summary>
+      <div class="row">
+        <input id="key" type="password" placeholder="Gemini API key">
+        <button id="saveKey">Save key</button>
+      </div>
+      <div class="row">
+        <input id="cname" placeholder="Name">
+        <input id="cphone" type="tel" placeholder="Phone with country code">
+        <button id="addContact">Add</button>
+      </div>
+      <button id="pick">Import from phone</button>
+      <ul id="contacts"></ul>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
