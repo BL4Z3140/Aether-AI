@@ -7,29 +7,65 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header>
+    <h1>AETHER</h1>
+    <div id="clock"></div>
+  </header>
   <main>
-    <h1>Aether AI</h1>
-    <button id="orb" aria-label="Tap to speak"></button>
-    <p id="status" aria-live="polite">Tap the orb and speak</p>
-    <div id="log" aria-live="polite"></div>
-    <div class="row">
-      <input id="text" placeholder="Type a message" autocomplete="off">
-      <button id="send">Send</button>
-    </div>
-    <details id="settings">
-      <summary>Settings and contacts</summary>
+    <section class="core">
+      <button id="orb" aria-label="Tap to speak">AETHER<small>AI core</small></button>
+      <p id="status" aria-live="polite">Tap the orb and speak</p>
+      <div id="log" aria-live="polite"></div>
       <div class="row">
-        <input id="key" type="password" placeholder="Gemini API key">
-        <button id="saveKey">Save key</button>
+        <input id="text" placeholder="Type a message" autocomplete="off">
+        <button id="send">Send</button>
       </div>
-      <div class="row">
-        <input id="cname" placeholder="Name">
-        <input id="cphone" type="tel" placeholder="Phone with country code">
-        <button id="addContact">Add</button>
-      </div>
-      <button id="pick">Import from phone</button>
-      <ul id="contacts"></ul>
-    </details>
+    </section>
+    <aside>
+      <section>
+        <h2>Quick commands</h2>
+        <div class="grid">
+          <button data-cmd="Add a calendar event">New event</button>
+          <button data-cmd="Send a WhatsApp message">WhatsApp</button>
+          <button data-cmd="Add a task">New task</button>
+          <button data-cmd="What are my tasks?">My tasks</button>
+        </div>
+      </section>
+      <section>
+        <h2>Connected apps</h2>
+        <div id="apps" class="grid"></div>
+      </section>
+    </aside>
+    <aside>
+      <section>
+        <h2>Tasks</h2>
+        <ul id="tasks"></ul>
+      </section>
+      <section>
+        <details id="settings">
+          <summary>Settings</summary>
+          <h2>API key</h2>
+          <div class="row">
+            <input id="key" type="password" placeholder="Gemini API key">
+            <button id="saveKey">Save</button>
+          </div>
+          <h2>Add your app</h2>
+          <div class="row">
+            <input id="aname" placeholder="App name, e.g. Spotify">
+            <input id="aurl" placeholder="https://open.spotify.com/search/{query}">
+            <button id="addApp">Connect</button>
+          </div>
+          <h2>Contacts</h2>
+          <div class="row">
+            <input id="cname" placeholder="Name">
+            <input id="cphone" type="tel" placeholder="Phone with country code">
+            <button id="addContact">Add</button>
+            <button id="pick">Import from phone</button>
+          </div>
+          <ul id="contacts"></ul>
+        </details>
+      </section>
+    </aside>
   </main>
   <script src="script.js"></script>
 </body>
