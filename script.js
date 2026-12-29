@@ -28,12 +28,44 @@ const APPS = {
     url: a => `https://www.youtube.com/results?search_query=${enc(a.query || "")}` }
 };
 
+// Your own apps, added from Settings
+let myApps = load("apps", []);
+let tasks = load("tasks", []);
+function registerApp(a) {
+  APPS[a.id] = { label: `Open ${a.name}`, name: a.name, fields: "query", custom: true,
+    url: x => a.url.replace("{query}", enc(x.query || "")) };
+}
+myApps.forEach(registerApp);
+APPS.task = { fields: "title", internal: true };
+
+function renderApps() {
+  $("apps").replaceChildren(...Object.entries(APPS).filter(([, a]) => !a.internal).map(([id, a]) => {
+    const b = document.createElement("button");
+    b.textContent = a.name || id[0].toUpperCase() + id.slice(1);
+    b.onclick = () => { $("text").value = `Use ${b.textContent}: `; $("text").focus(); };
+    return b;
+  }));
+}
+function renderTasks() {
+  $("tasks").replaceChildren(...(tasks.length ? tasks : ["No tasks yet. Say “add a task”."]).map((t, i) => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    if (tasks.length) {
+      const b = document.createElement("button");
+      b.textContent = "Done";
+      b.onclick = () => { tasks.splice(i, 1); save("tasks", tasks); renderTasks(); };
+      li.appendChild(b);
+    }
+    return li;
+  }));
+}
+
 function add(text, cls = "") {
   const d = document.createElement("div");
   d.className = "msg " + cls;
   d.textContent = text;
   $("log").appendChild(d);
-  d.scrollIntoView({ block: "nearest" });
+  $("log").scrollTop = $("log").scrollHeight;
   return d;
 }
 function setState(text, working = false) {
@@ -50,6 +82,10 @@ function speak(text) {
 function showAction(action) {
   const app = action && APPS[action.app];
   if (!app) return;
+  if (action.app === "task") {
+    if (action.title) { tasks.push(action.title); save("tasks", tasks); renderTasks(); }
+    return;
+  }
   const url = app.url(action);
   if (!url) return add("I couldn't find that contact. Add it in Settings.");
   const link = document.createElement("a");
@@ -59,7 +95,7 @@ function showAction(action) {
   link.target = "_blank";
   link.rel = "noopener";
   $("log").appendChild(link);
-  link.scrollIntoView({ block: "nearest" });
+  $("log").scrollTop = $("log").scrollHeight;
 }
 
 async function ask(q) {
@@ -74,10 +110,11 @@ async function ask(q) {
   history.push({ role: "user", parts: [{ text: q }] });
   const rules = `You are Aether, a friendly voice assistant. Reply in short, plain English.
 Current date and time: ${new Date().toString()}.
+Open tasks: ${tasks.join("; ") || "none"}.
 Saved contacts: ${contacts.map(c => c.name).join(", ") || "none"}.
 Always answer with JSON: {"reply": string, "action": null or {"app": string, ...fields}}.
 Apps and fields: ${Object.entries(APPS).map(([n, a]) => `${n} (${a.fields})`).join("; ")}.
-The user taps a button to finish each action, so never claim it is already sent or saved.`;
+The user taps a button to finish each action, so never claim it is already sent or saved. Tasks are saved automatically.`;
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
@@ -157,5 +194,22 @@ if (navigator.contacts?.select) {
   };
 } else $("pick").hidden = true;
 
+$("addApp").onclick = () => {
+  const name = $("aname").value.trim(), url = $("aurl").value.trim();
+  if (!name || !url.startsWith("https://")) return setState("Enter a name and an https:// link");
+  const app = { id: "my_" + name.toLowerCase().replace(/\W+/g, "_"), name, url };
+  myApps = myApps.filter(a => a.id !== app.id).concat(app);
+  save("apps", myApps);
+  registerApp(app);
+  renderApps();
+  $("aname").value = $("aurl").value = "";
+  setState(`${name} connected`);
+};
+document.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => ask(b.dataset.cmd));
+const tick = () => $("clock").textContent = new Date().toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+tick();
+setInterval(tick, 10000);
+renderApps();
+renderTasks();
 renderContacts();
 add("Hello, I'm Aether. How can I help?");
