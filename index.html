@@ -1,72 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aether AI</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether AI</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>AETHER</h1>
-    <div id="clock"></div>
-  </header>
-  <main>
-    <section class="core">
-      <button id="orb" aria-label="Tap to speak">AETHER<small>AI core</small></button>
-      <p id="status" aria-live="polite">Tap the orb and speak</p>
-      <div id="log" aria-live="polite"></div>
-      <div class="row">
-        <input id="text" placeholder="Type a message" autocomplete="off">
-        <button id="send">Send</button>
-      </div>
-    </section>
-    <aside>
-      <section>
-        <h2>Quick commands</h2>
-        <div class="grid">
-          <button data-cmd="Add a calendar event">New event</button>
-          <button data-cmd="Send a WhatsApp message">WhatsApp</button>
-          <button data-cmd="Add a task">New task</button>
-          <button data-cmd="What are my tasks?">My tasks</button>
-        </div>
-      </section>
-      <section>
-        <h2>Connected apps</h2>
-        <div id="apps" class="grid"></div>
-      </section>
-    </aside>
-    <aside>
-      <section>
-        <h2>Tasks</h2>
-        <ul id="tasks"></ul>
-      </section>
-      <section>
-        <details id="settings">
-          <summary>Settings</summary>
-          <h2>API key</h2>
-          <div class="row">
-            <input id="key" type="password" placeholder="Gemini API key">
-            <button id="saveKey">Save</button>
-          </div>
-          <h2>Add your app</h2>
-          <div class="row">
-            <input id="aname" placeholder="App name, e.g. Spotify">
-            <input id="aurl" placeholder="https://open.spotify.com/search/{query}">
-            <button id="addApp">Connect</button>
-          </div>
-          <h2>Contacts</h2>
-          <div class="row">
-            <input id="cname" placeholder="Name">
-            <input id="cphone" type="tel" placeholder="Phone with country code">
-            <button id="addContact">Add</button>
-            <button id="pick">Import from phone</button>
-          </div>
-          <ul id="contacts"></ul>
-        </details>
-      </section>
-    </aside>
-  </main>
-  <script src="script.js"></script>
+<nav>
+  <h1>AETHER<small>COMMAND CENTER</small></h1>
+  <a href="#core">◎ AI Core</a><a href="#pa">⬡ Apps</a><a href="#pt">✓ Tasks</a><a href="#pf">≋ Activity</a><a href="#ps">⚙ Settings</a>
+</nav>
+<div class="page">
+<header><span class="live">SYSTEM ONLINE</span><div id="clock"></div><span>Operator</span></header>
+<main>
+  <section id="po"><h2>AI core overview</h2><ul id="over"></ul></section>
+  <section id="core">
+    <button id="orb" aria-label="Tap to speak"><canvas id="globe" width="600" height="360"></canvas><b>AETHER</b><small>AI CORE</small></button>
+    <p id="status" aria-live="polite">Tap the globe and speak</p>
+  </section>
+  <section id="pf"><h2>Live activity feed</h2><ul id="feed"></ul></section>
+  <section id="pa"><h2>Connected apps</h2><div id="apps" class="grid"></div></section>
+  <section id="pt"><h2>Mission timeline</h2><ul id="tasks"></ul></section>
+  <section><h2>Quick commands</h2><div class="stack">
+    <button data-cmd="Add a task">＋ Start new task</button>
+    <button data-cmd="Add a calendar event">▦ New event</button>
+    <button data-cmd="Send a WhatsApp message">✆ WhatsApp</button>
+    <button data-cmd="Brief me on my tasks">▶ Briefing</button>
+  </div></section>
+  <section><h2>System monitor</h2><div class="gauges">
+    <div class="gauge" id="gb">Battery</div><div class="gauge" id="gs">Storage</div><div class="gauge" id="gn">Network</div>
+  </div></section>
+  <section id="chat"><h2>Conversation</h2><div id="log" aria-live="polite"></div></section>
+  <section><h2>LLM status</h2><ul id="llm"></ul></section>
+  <section id="ps"><details id="settings"><summary>Settings</summary>
+    <h2>API key (Claude or Gemini)</h2>
+    <div class="row"><input id="key" type="password" placeholder="sk-ant-… or Gemini key"><button id="saveKey">Save</button></div>
+    <h2>Add your app</h2>
+    <div class="row"><input id="aname" placeholder="App name"><input id="aurl" placeholder="https://…{query}"><button id="addApp">Connect</button></div>
+    <h2>Contacts</h2>
+    <div class="row"><input id="cname" placeholder="Name"><input id="cphone" type="tel" placeholder="Phone with country code"><button id="addContact">Add</button><button id="pick">Import</button></div>
+    <ul id="contacts"></ul>
+  </details></section>
+</main>
+<footer><div class="wave"></div><input id="text" placeholder="Talk to Aether…" autocomplete="off"><button id="send">Send</button><div class="wave"></div></footer>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
